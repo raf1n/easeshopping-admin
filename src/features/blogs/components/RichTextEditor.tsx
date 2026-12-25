@@ -81,6 +81,8 @@ function Toolbar({ editor }: { editor: Editor }) {
           aria-label={name}
           aria-pressed={isOn}
           title={name}
+          // Keeps the cursor in the text, so that nothing typed right after a click is lost.
+          onMouseDown={(event) => event.preventDefault()}
           onClick={run}
           className="grid size-9 place-items-center rounded hover:bg-line aria-pressed:bg-brand aria-pressed:text-white"
         >

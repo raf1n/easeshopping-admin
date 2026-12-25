@@ -15,6 +15,9 @@ import {
   useUpdateWithdrawMethodMutation,
 } from '../withdrawMethodsApi';
 
+/** The backend accepts only amounts in this range. */
+const AMOUNTS = { min: 1000, max: 500_000 };
+
 export function WithdrawMethodsScreen() {
   const list = useListState();
   const [update] = useUpdateWithdrawMethodMutation();
@@ -66,16 +69,17 @@ function MethodForm({ method, onClose }: { method?: WithdrawMethod; onClose: () 
 
   return (
     <FormModal title={method ? 'Edit withdraw method' : 'Add withdraw method'} save={save} onClose={onClose}>
-      <TextField label="Name" name="name" defaultValue={method?.name} maxLength={100} required />
+      <TextField label="Name" name="name" defaultValue={method?.name} maxLength={50} required />
       <div className="grid gap-4 sm:grid-cols-3">
-        <NumberField label="Smallest amount (৳)" name="min" defaultValue={method?.min} required />
-        <NumberField label="Largest amount (৳)" name="max" defaultValue={method?.max} required />
+        <NumberField label="Smallest amount (৳)" name="min" {...AMOUNTS} defaultValue={method?.min} required />
+        <NumberField label="Largest amount (৳)" name="max" {...AMOUNTS} defaultValue={method?.max} required />
         <NumberField label="Charge (%)" name="charge" max={100} defaultValue={method?.charge ?? 0} required />
       </div>
       <TextArea
         label="What the seller has to send"
         name="description"
         defaultValue={method?.description ?? ''}
+        maxLength={200}
         hint="Such as: your bank, branch and account number"
       />
       <StatusField defaultValue={method?.status} />
