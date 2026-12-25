@@ -2,7 +2,7 @@
 
 Where admins and sellers manage EaseShopping, a shop where many sellers offer their products.
 
-It works with the [backend](https://github.com/raf1n/ecommerce-nestjs-backend) and the [storefront](https://github.com/raf1n/ecommerce-nextjs-frontend), which have their own repositories.
+It works with the [backend](https://github.com/raf1n/easeshopping-backend) and the [storefront](https://github.com/raf1n/easeshopping), which have their own repositories.
 
 **Admins** manage orders and payments, products and their approval, stock, categories, brands, coupons, the flash sale, sellers and their applications, withdrawals, customers, reviews, reports, the home page, the blog and the newsletter.
 
