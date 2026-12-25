@@ -1,6 +1,5 @@
 'use client';
 
-import { ButtonLink } from '@/components/ui/Button';
 import { DetailList } from '@/components/ui/DetailList';
 import { PageTitle } from '@/components/ui/PageTitle';
 import { Query } from '@/components/ui/Query';
@@ -15,12 +14,8 @@ export function CustomerScreen({ slug }: { slug: string }) {
     <Query of={useGetUserQuery(slug)}>
       {(user) => (
         <>
-          <PageTitle title={nameOfPerson(user)}>
-            <ButtonLink variant="outline" href="/admin/customers">
-              All customers
-            </ButtonLink>
-          </PageTitle>
-          <div className="card max-w-2xl p-6">
+          <PageTitle title={nameOfPerson(user)} back={{ label: 'All customers', href: '/admin/customers' }} />
+          <div className="max-w-2xl border-t border-line pt-4">
             <DetailList
               details={{
                 Email: `${user.email}${user.emailVerified ? '' : ' (not confirmed)'}`,

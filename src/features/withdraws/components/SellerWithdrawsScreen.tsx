@@ -5,8 +5,9 @@ import { Button } from '@/components/ui/Button';
 import { NumberField, SelectField, TextArea } from '@/components/ui/Field';
 import { FormModal } from '@/components/ui/FormModal';
 import { ListPage } from '@/components/ui/ListPage';
+import { PageTitle } from '@/components/ui/PageTitle';
 import { Query } from '@/components/ui/Query';
-import { StatCard } from '@/components/ui/StatCard';
+import { Figures } from '@/components/ui/Figures';
 import { useListState } from '@/hooks/useListState';
 import { formatMoney } from '@/lib/format';
 import { optionsFrom } from '@/lib/options';
@@ -22,32 +23,37 @@ export function SellerWithdrawsScreen() {
   const available = balance.data?.available ?? 0;
 
   return (
-    <div className="space-y-6">
+    <>
+      <PageTitle title="Withdrawals">
+        <Button disabled={available <= 0} onClick={() => setIsAsking(true)}>
+          Request a withdrawal
+        </Button>
+      </PageTitle>
       <Query of={balance}>
         {({ earned, withdrawn, pending, available: left }) => (
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard label="Available" value={formatMoney(left)} />
-            <StatCard label="Earned" value={formatMoney(earned)} />
-            <StatCard label="Paid out" value={formatMoney(withdrawn)} />
-            <StatCard label="Requested" value={formatMoney(pending)} />
+          <div className="mb-10">
+            <Figures
+              figures={[
+                { label: 'Available', value: formatMoney(left) },
+                { label: 'Earned', value: formatMoney(earned) },
+                { label: 'Paid out', value: formatMoney(withdrawn) },
+                { label: 'Requested', value: formatMoney(pending) },
+              ]}
+            />
           </div>
         )}
       </Query>
       <ListPage
-        title="Withdrawals"
+        title="Requests"
+        level={2}
         list={list}
         result={useGetWithdrawsQuery({ ...list.pageQuery, status: list.filter })}
         columns={withdrawColumns}
         nameOf={({ slug }) => slug}
         filter={{ label: 'Status', options: WITHDRAW_STATUSES }}
-        actions={
-          <Button disabled={available <= 0} onClick={() => setIsAsking(true)}>
-            Request a withdrawal
-          </Button>
-        }
       />
       {isAsking && <RequestForm available={available} onClose={() => setIsAsking(false)} />}
-    </div>
+    </>
   );
 }
 

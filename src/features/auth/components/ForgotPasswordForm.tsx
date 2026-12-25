@@ -21,7 +21,7 @@ export function ForgotPasswordForm() {
   return (
     <div className="space-y-4">
       {isSent ? (
-        <p role="status" className="text-center leading-6">
+        <p role="status" className="rounded-lg bg-surface p-4">
           If there is an account with this email address, we sent it a link. The link works for one hour, and opens a
           page of the shop. Come back here to log in.
         </p>
@@ -33,7 +33,7 @@ export function ForgotPasswordForm() {
           </Button>
         </form>
       )}
-      <Link href="/login" className="block text-center text-brand hover:underline">
+      <Link href="/login" className="link inline-block">
         Back to the login page
       </Link>
     </div>

@@ -3,7 +3,7 @@
 import type { Column } from '@/components/ui/DataTable';
 import { ListPage } from '@/components/ui/ListPage';
 import { StatusToggle } from '@/components/ui/StatusToggle';
-import { Thumbnail } from '@/components/ui/Thumbnail';
+import { PictureName } from '@/components/ui/PictureName';
 import { useListState } from '@/hooks/useListState';
 import type { Category } from '@/types/api';
 import { useDeleteCategoryMutation, useGetCategoriesQuery, useUpdateCategoryMutation } from '../categoriesApi';
@@ -15,8 +15,7 @@ export function CategoriesScreen() {
   const [remove] = useDeleteCategoryMutation();
 
   const columns: Column<Category>[] = [
-    { title: 'Picture', cell: ({ catImage }) => <Thumbnail src={catImage} /> },
-    { title: 'Name', sortKey: 'catName', cell: ({ catName }) => catName },
+    { title: 'Name', sortKey: 'catName', cell: ({ catName, catImage }) => <PictureName src={catImage}>{catName}</PictureName> },
     {
       title: 'Status',
       sortKey: 'catStatus',

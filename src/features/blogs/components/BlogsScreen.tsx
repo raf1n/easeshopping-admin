@@ -1,11 +1,11 @@
 'use client';
 
-import { FaPlus, FaRegEdit } from 'react-icons/fa';
+import { LuPlus, LuPencil } from 'react-icons/lu';
 import { ButtonLink, IconLink } from '@/components/ui/Button';
 import type { Column } from '@/components/ui/DataTable';
 import { ListPage } from '@/components/ui/ListPage';
 import { StatusToggle } from '@/components/ui/StatusToggle';
-import { Thumbnail } from '@/components/ui/Thumbnail';
+import { PictureName } from '@/components/ui/PictureName';
 import { useListState } from '@/hooks/useListState';
 import { formatDate } from '@/lib/format';
 import { optionsFrom } from '@/lib/options';
@@ -20,8 +20,7 @@ export function BlogsScreen() {
   const [remove] = useDeleteBlogMutation();
 
   const columns: Column<Blog>[] = [
-    { title: 'Picture', cell: ({ imageURL }) => <Thumbnail src={imageURL} /> },
-    { title: 'Title', sortKey: 'title', cell: ({ title }) => title },
+    { title: 'Title', sortKey: 'title', cell: ({ title, imageURL }) => <PictureName src={imageURL}>{title}</PictureName> },
     { title: 'Category', sortKey: 'categoryName', cell: ({ blogCategory }) => blogCategory?.name },
     { title: 'Date', sortKey: 'createdAt', cell: ({ createdAt }) => formatDate(createdAt) },
     { title: 'Home page', sortKey: 'isShowHomepage', cell: ({ isShowHomepage }) => (isShowHomepage ? 'Yes' : 'No') },
@@ -42,15 +41,19 @@ export function BlogsScreen() {
       columns={columns}
       nameOf={({ title }) => title}
       searchLabel="title"
-      filter={{ label: 'Category', options: optionsFrom(categories, ({ slug }) => slug, ({ name }) => name) }}
+      filter={{
+        label: 'Category',
+        options: optionsFrom(categories, ({ slug }) => slug, ({ name }) => name),
+        isDropdown: true,
+      }}
       actions={
         <ButtonLink href="/admin/blogs/new">
-          <FaPlus aria-hidden /> Write a post
+          <LuPlus aria-hidden /> Write a post
         </ButtonLink>
       }
       rowActions={({ slug, title }) => (
         <IconLink label={`Edit ${title}`} href={`/admin/blogs/${slug}`}>
-          <FaRegEdit aria-hidden />
+          <LuPencil aria-hidden />
         </IconLink>
       )}
       onDelete={({ slug }) => remove(slug).unwrap()}

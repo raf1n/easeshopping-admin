@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
-import { MdClose } from 'react-icons/md';
+import { LuX } from 'react-icons/lu';
+import { IconButton } from './Button';
 
 interface ModalProps {
   title: string;
@@ -24,14 +25,14 @@ export function Modal({ title, onClose, children }: ModalProps) {
       ref={dialog}
       aria-label={title}
       onCancel={(event) => event.target === dialog.current && onClose()}
-      className="m-auto w-[min(94vw,600px)] rounded bg-white p-0 text-ink backdrop:bg-black/50"
+      className="m-auto w-[min(94vw,600px)] rounded-2xl bg-white p-0 text-ink shadow-menu backdrop:bg-ink/40"
     >
       <div className="p-6">
         <div className="mb-5 flex items-center justify-between gap-4">
-          <h2 className="text-lg font-bold">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="p-2">
-            <MdClose size={20} />
-          </button>
+          <h2 className="display text-2xl">{title}</h2>
+          <IconButton label="Close" onClick={onClose}>
+            <LuX aria-hidden size={20} />
+          </IconButton>
         </div>
         {children}
       </div>

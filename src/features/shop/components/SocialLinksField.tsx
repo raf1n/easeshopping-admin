@@ -1,4 +1,4 @@
-import { FaPlus, FaTrash } from 'react-icons/fa';
+import { LuPlus, LuTrash2 } from 'react-icons/lu';
 import { Button, IconButton } from '@/components/ui/Button';
 import { TextField } from '@/components/ui/Field';
 import type { SocialLink } from '../socialLinks';
@@ -14,7 +14,7 @@ export function SocialLinksField({ links, onChange }: SocialLinksFieldProps) {
 
   return (
     <fieldset className="space-y-3">
-      <legend className="mb-1.5 font-semibold">Links to your other pages</legend>
+      <legend className="sr-only">Links to your other pages</legend>
       {links.map(({ name, url }, index) => (
         <div key={index} className="flex items-end gap-2">
           <TextField label="Name" value={name} maxLength={50} onChange={(event) => edit(index, { name: event.target.value })} />
@@ -30,12 +30,12 @@ export function SocialLinksField({ links, onChange }: SocialLinksFieldProps) {
             tone="danger"
             onClick={() => onChange(links.filter((_link, position) => position !== index))}
           >
-            <FaTrash aria-hidden />
+            <LuTrash2 aria-hidden />
           </IconButton>
         </div>
       ))}
       <Button variant="outline" onClick={() => onChange([...links, { name: '', url: '' }])}>
-        <FaPlus aria-hidden /> Add a link
+        <LuPlus aria-hidden /> Add a link
       </Button>
     </fieldset>
   );

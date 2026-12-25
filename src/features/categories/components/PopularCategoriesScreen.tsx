@@ -4,7 +4,7 @@ import type { Column } from '@/components/ui/DataTable';
 import { FormModal } from '@/components/ui/FormModal';
 import { ImageField } from '@/components/ui/ImageField';
 import { ListPage } from '@/components/ui/ListPage';
-import { Thumbnail } from '@/components/ui/Thumbnail';
+import { PictureName } from '@/components/ui/PictureName';
 import { useListState } from '@/hooks/useListState';
 import type { PopularCategory } from '@/types/api';
 import {
@@ -18,8 +18,10 @@ import { CategorySelect } from './CategorySelect';
 const nameOf = ({ categoriesData, catSlug }: PopularCategory) => categoriesData?.catName ?? catSlug;
 
 const columns: Column<PopularCategory>[] = [
-  { title: 'Picture', cell: ({ catImage, categoriesData }) => <Thumbnail src={catImage || categoriesData?.catImage} /> },
-  { title: 'Category', cell: nameOf },
+  {
+    title: 'Category',
+    cell: (row) => <PictureName src={row.catImage || row.categoriesData?.catImage}>{nameOf(row)}</PictureName>,
+  },
 ];
 
 /** The categories that the home page shows as popular. */

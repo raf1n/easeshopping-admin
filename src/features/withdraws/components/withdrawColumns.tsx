@@ -7,9 +7,9 @@ import { WITHDRAW_STATUSES, WITHDRAW_TONES } from '../withdrawLabels';
 export const withdrawColumns: Column<Withdraw>[] = [
   { title: 'Date', sortKey: 'createdAt', cell: ({ createdAt }) => formatDate(createdAt) },
   { title: 'Method', sortKey: 'methodName', cell: ({ method }) => method.name },
-  { title: 'Amount', sortKey: 'amount', cell: ({ amount }) => formatMoney(amount) },
-  { title: 'Charge', sortKey: 'charge', cell: ({ charge }) => formatMoney(charge) },
-  { title: 'To pay out', cell: ({ amount, charge }) => <strong>{formatMoney(amount - charge)}</strong> },
+  { title: 'Amount', isNumber: true, sortKey: 'amount', cell: ({ amount }) => formatMoney(amount) },
+  { title: 'Charge', isNumber: true, sortKey: 'charge', cell: ({ charge }) => formatMoney(charge) },
+  { title: 'To pay out', isNumber: true, cell: ({ amount, charge }) => <strong>{formatMoney(amount - charge)}</strong> },
   {
     title: 'Send to',
     cell: ({ information }) => <span className="block max-w-60 break-words whitespace-pre-line">{information}</span>,

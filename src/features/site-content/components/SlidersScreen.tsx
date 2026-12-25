@@ -6,7 +6,7 @@ import { FormModal } from '@/components/ui/FormModal';
 import { ImageField } from '@/components/ui/ImageField';
 import { ListPage } from '@/components/ui/ListPage';
 import { StatusToggle } from '@/components/ui/StatusToggle';
-import { Thumbnail } from '@/components/ui/Thumbnail';
+import { PictureName } from '@/components/ui/PictureName';
 import { useListState } from '@/hooks/useListState';
 import type { Slider, Status } from '@/types/api';
 import {
@@ -25,8 +25,11 @@ export function SlidersScreen() {
 
   const columns: Column<Slider>[] = [
     { title: 'Position', sortKey: 'serial', cell: ({ serial }) => serial },
-    { title: 'Picture', cell: ({ image }) => <Thumbnail src={image} /> },
-    { title: 'Title', sortKey: 'titleOne', cell: nameOf },
+    {
+      title: 'Title',
+      sortKey: 'titleOne',
+      cell: (slider) => <PictureName src={slider.image}>{nameOf(slider)}</PictureName>,
+    },
     { title: 'Link', cell: ({ productLink }) => <span className="break-all">{productLink}</span> },
     {
       title: 'Status',

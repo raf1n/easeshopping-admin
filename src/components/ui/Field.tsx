@@ -1,7 +1,7 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
 
 const CONTROL =
-  'w-full rounded border border-line bg-[#fdfdff] px-3 outline-none focus:border-brand disabled:bg-surface disabled:text-muted';
+  'w-full rounded-lg border border-line bg-white px-3 outline-none transition-colors focus:border-ink disabled:bg-surface disabled:text-muted';
 
 interface FieldProps {
   label: string;
@@ -17,17 +17,17 @@ interface LabelledProps extends FieldProps {
 function Labelled({ id, label, hint, required, children }: LabelledProps) {
   return (
     <div className="w-full">
-      <label htmlFor={id} className="mb-1.5 block font-semibold">
+      <label htmlFor={id} className="mb-1.5 block font-medium">
         {label}
         {required && (
-          <span aria-hidden className="text-danger">
+          <span aria-hidden className="text-muted">
             {' '}
             *
           </span>
         )}
       </label>
       {children}
-      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
+      {hint && <p className="mt-1 text-sm text-muted">{hint}</p>}
     </div>
   );
 }
@@ -65,7 +65,7 @@ export function SelectField({ label, hint, options, emptyLabel, className = '', 
   const id = useId();
   return (
     <Labelled id={id} label={label} hint={hint} required={props.required}>
-      <select id={id} className={`${CONTROL} h-10 ${className}`} {...props}>
+      <select id={id} className={`${CONTROL} ${props.size ? 'p-1' : 'h-10 pr-10'} ${className}`} {...props}>
         {emptyLabel !== undefined && <option value="">{emptyLabel}</option>}
         {Object.entries(options).map(([value, text]) => (
           <option key={value} value={value}>
@@ -79,8 +79,8 @@ export function SelectField({ label, hint, options, emptyLabel, className = '', 
 
 export function CheckField({ label, ...props }: { label: string } & ComponentProps<'input'>) {
   return (
-    <label className="flex items-center gap-2">
-      <input type="checkbox" className="size-4 accent-brand" {...props} />
+    <label className="flex cursor-pointer items-center gap-2.5">
+      <input type="checkbox" className="checkbox" {...props} />
       {label}
     </label>
   );

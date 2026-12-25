@@ -38,7 +38,7 @@ export function SellerApplicationsScreen() {
         searchLabel="name"
         filter={{ label: 'Status', options: STATUSES }}
         rowActions={(application) => (
-          <Button variant="outline" aria-label={`Open ${application.fullName}`} onClick={() => setOpen(application)}>
+          <Button variant="outline" size="small" aria-label={`Open ${application.fullName}`} onClick={() => setOpen(application)}>
             Open
           </Button>
         )}
@@ -71,7 +71,7 @@ function ApplicationModal({ application, onClose }: { application: SellerApplica
       />
       {status === 'pending' && (
         <div className="flex justify-end gap-3 pt-6">
-          <Button variant="danger" disabled={isLoading} onClick={() => answer('rejected')}>
+          <Button variant="outline" disabled={isLoading} onClick={() => answer('rejected')}>
             Reject
           </Button>
           <Button disabled={isLoading} onClick={() => answer('approved')}>

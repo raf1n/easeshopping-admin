@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FaPlus, FaTimes } from 'react-icons/fa';
+import { LuPlus, LuX } from 'react-icons/lu';
 import { Button } from '@/components/ui/Button';
 import { TextField } from '@/components/ui/Field';
 import { Picture } from '@/components/ui/Picture';
@@ -19,19 +19,19 @@ export function ImagesField({ urls, onChange }: { urls: string[]; onChange: (url
 
   return (
     <fieldset className="space-y-3">
-      <legend className="mb-1.5 font-semibold">Pictures</legend>
+      <legend className="sr-only">Pictures</legend>
       {urls.length > 0 && (
         <ul className="flex flex-wrap gap-3">
           {urls.map((url, index) => (
-            <li key={`${index}-${url}`} className="relative size-24 rounded border border-line bg-white">
-              <Picture src={url} alt={`Picture ${index + 1}`} fill sizes="96px" className="object-contain" />
+            <li key={`${index}-${url}`} className="relative size-24 rounded-lg bg-surface">
+              <Picture src={url} alt={`Picture ${index + 1}`} fill sizes="96px" className="rounded-lg object-contain" />
               <button
                 type="button"
                 aria-label={`Remove picture ${index + 1}`}
                 onClick={() => onChange(urls.filter((_url, position) => position !== index))}
-                className="absolute -top-2 -right-2 grid size-7 place-items-center rounded-full bg-danger text-white"
+                className="absolute -top-2 -right-2 grid size-7 place-items-center rounded-full bg-white shadow-card transition-colors hover:bg-danger hover:text-white"
               >
-                <FaTimes aria-hidden />
+                <LuX aria-hidden />
               </button>
             </li>
           ))}
@@ -51,7 +51,7 @@ export function ImagesField({ urls, onChange }: { urls: string[]; onChange: (url
           }}
         />
         <Button variant="outline" onClick={() => add(address)}>
-          <FaPlus aria-hidden /> Add
+          <LuPlus aria-hidden /> Add
         </Button>
         {canUploadImages && <UploadButton label="Upload a picture" onUploaded={add} />}
       </div>

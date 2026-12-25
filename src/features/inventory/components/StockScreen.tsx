@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { FaTrash } from 'react-icons/fa';
-import { ButtonLink, IconButton } from '@/components/ui/Button';
+import { LuTrash2 } from 'react-icons/lu';
+import { IconButton } from '@/components/ui/Button';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { DataTable, type Column } from '@/components/ui/DataTable';
 import { NumberField } from '@/components/ui/Field';
@@ -30,13 +30,16 @@ export function StockScreen({ slug }: { slug: string }) {
 
   const columns: Column<Inventory>[] = [
     { title: 'Date', cell: ({ createdAt }) => formatDate(createdAt) },
-    { title: 'Added', cell: ({ quantity }) => quantity },
+    { title: 'Added', isNumber: true, cell: ({ quantity }) => quantity },
     {
       title: 'Actions',
+      isTitleHidden: true,
       cell: (entry) => (
-        <IconButton label={`Delete the ${entry.quantity} added`} tone="danger" onClick={() => setRemoving(entry)}>
-          <FaTrash aria-hidden />
-        </IconButton>
+        <div className="flex sm:justify-end">
+          <IconButton label={`Delete the ${entry.quantity} added`} tone="danger" onClick={() => setRemoving(entry)}>
+            <LuTrash2 aria-hidden />
+          </IconButton>
+        </div>
       ),
     },
   ];
@@ -45,12 +48,8 @@ export function StockScreen({ slug }: { slug: string }) {
     <Query of={useGetStockHistoryQuery(slug)}>
       {({ productName, stock, stockInData }) => (
         <>
-          <PageTitle title={productName}>
-            <ButtonLink variant="outline" href={`${base}/inventory`}>
-              All products
-            </ButtonLink>
-          </PageTitle>
-          <div className="grid items-start gap-6 lg:grid-cols-[320px_1fr]">
+          <PageTitle title={productName} back={{ label: 'All products', href: `${base}/inventory` }} />
+          <div className="grid items-start gap-x-12 gap-y-6 lg:grid-cols-[320px_1fr]">
             <FormCard
               title={`${stock} in stock`}
               saveLabel="Add stock"
@@ -60,7 +59,7 @@ export function StockScreen({ slug }: { slug: string }) {
             >
               <NumberField label="Quantity" name="quantity" min={1} max={1_000_000} step={1} required />
             </FormCard>
-            <div className="card">
+            <div>
               {stockInData.length ? (
                 <DataTable label="Added stock" columns={columns} rows={stockInData} />
               ) : (

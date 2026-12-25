@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ButtonLink } from '@/components/ui/Button';
 import { TextArea, TextField } from '@/components/ui/Field';
-import { FormCard } from '@/components/ui/FormCard';
+import { FormPage, FormSection } from '@/components/ui/FormPage';
 import { ImageField } from '@/components/ui/ImageField';
 import { PageTitle } from '@/components/ui/PageTitle';
 import { Query } from '@/components/ui/Query';
@@ -39,21 +39,27 @@ function ShopForm({ email, shop }: { email: string; shop: Shop }) {
     update({ email, body: { shop: { ...values, social: linksToSave(links) } } }).unwrap();
 
   return (
-    <FormCard save={save}>
-      <div className="grid gap-4 md:grid-cols-2">
+    <FormPage save={save}>
+      <FormSection title="Shop" text="Customers see this at the top of your page.">
         <TextField label="Shop name" name="shopName" defaultValue={shop.shopName} maxLength={100} required />
-        <TextField label="Address" name="shopAddress" defaultValue={shop.shopAddress} />
+        <TextArea label="Greeting" name="greetingsMessage" defaultValue={shop.greetingsMessage} />
         <ImageField label="Logo" name="shopLogo" defaultValue={shop.shopLogo} />
         <ImageField label="Cover picture" name="shopCover" defaultValue={shop.shopCover} />
-        <TextField label="Opens at" name="opensAt" type="time" defaultValue={shop.opensAt} />
-        <TextField label="Closes at" name="closeAt" type="time" defaultValue={shop.closeAt} />
-      </div>
-      <TextArea label="Greeting" name="greetingsMessage" defaultValue={shop.greetingsMessage} />
-      <SocialLinksField links={links} onChange={setLinks} />
-      <div className="grid gap-4 md:grid-cols-2">
-        <TextField label="Title for search engines" name="seoTitle" defaultValue={shop.seoTitle} />
-        <TextField label="Description for search engines" name="seoDes" defaultValue={shop.seoDes} />
-      </div>
-    </FormCard>
+      </FormSection>
+      <FormSection title="Address and hours">
+        <TextField label="Address" name="shopAddress" defaultValue={shop.shopAddress} />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField label="Opens at" name="opensAt" type="time" defaultValue={shop.opensAt} />
+          <TextField label="Closes at" name="closeAt" type="time" defaultValue={shop.closeAt} />
+        </div>
+      </FormSection>
+      <FormSection title="Your other pages">
+        <SocialLinksField links={links} onChange={setLinks} />
+      </FormSection>
+      <FormSection title="Search engines">
+        <TextField label="Title" name="seoTitle" defaultValue={shop.seoTitle} />
+        <TextField label="Description" name="seoDes" defaultValue={shop.seoDes} />
+      </FormSection>
+    </FormPage>
   );
 }

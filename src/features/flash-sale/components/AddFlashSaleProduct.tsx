@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaPlus } from 'react-icons/fa';
+import { LuPlus } from 'react-icons/lu';
 import { Button } from '@/components/ui/Button';
 import { SelectField, TextField } from '@/components/ui/Field';
 import { FormModal } from '@/components/ui/FormModal';
@@ -14,7 +14,7 @@ export function AddFlashSaleProduct() {
   return (
     <>
       <Button onClick={() => setIsOpen(true)}>
-        <FaPlus aria-hidden /> Add product
+        <LuPlus aria-hidden /> Add product
       </Button>
       {isOpen && <AddProductForm onClose={() => setIsOpen(false)} />}
     </>

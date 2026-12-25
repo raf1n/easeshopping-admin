@@ -43,8 +43,10 @@ export function AdminWithdrawsScreen() {
         rowActions={(withdraw) =>
           withdraw.status === 'pending' && (
             <>
-              <Button onClick={() => setDecision({ withdraw, status: 'paid' })}>Paid</Button>
-              <Button variant="outline" onClick={() => setDecision({ withdraw, status: 'rejected' })}>
+              <Button variant="outline" size="small" onClick={() => setDecision({ withdraw, status: 'paid' })}>
+                Paid
+              </Button>
+              <Button variant="outline" size="small" onClick={() => setDecision({ withdraw, status: 'rejected' })}>
                 Reject
               </Button>
             </>

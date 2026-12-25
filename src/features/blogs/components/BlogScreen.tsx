@@ -1,7 +1,6 @@
 'use client';
 
 import { skipToken } from '@reduxjs/toolkit/query';
-import { ButtonLink } from '@/components/ui/Button';
 import { PageTitle } from '@/components/ui/PageTitle';
 import { Query } from '@/components/ui/Query';
 import { useGetBlogCategoriesQuery } from '../blogCategoriesApi';
@@ -14,11 +13,7 @@ export function BlogScreen({ slug }: { slug?: string }) {
   const blog = useGetBlogQuery(slug ?? skipToken);
   return (
     <>
-      <PageTitle title={slug ? 'Edit post' : 'Write a post'}>
-        <ButtonLink variant="outline" href="/admin/blogs">
-          All posts
-        </ButtonLink>
-      </PageTitle>
+      <PageTitle title={slug ? 'Edit post' : 'Write a post'} back={{ label: 'All posts', href: '/admin/blogs' }} />
       <Query of={categories}>
         {(loaded) =>
           slug ? (

@@ -14,16 +14,16 @@ export const orderColumns: Column<OrderRow>[] = [
   { title: 'Order', sortKey: 'slug', cell: ({ slug }) => <span className="break-all">{slug}</span> },
   { title: 'Customer', sortKey: 'fullName', cell: ({ userData }) => userData?.fullName },
   { title: 'Date', sortKey: 'createdAt', cell: ({ createdAt }) => formatDate(createdAt) },
-  { title: 'Items', cell: ({ productList }) => productList.reduce((sum, { quantity }) => sum + quantity, 0) },
-  { title: 'Total', sortKey: 'total', cell: ({ total }) => formatMoney(total) },
+  { title: 'Items', isNumber: true, cell: ({ productList }) => productList.reduce((sum, { quantity }) => sum + quantity, 0) },
+  { title: 'Total', isNumber: true, sortKey: 'total', cell: ({ total }) => formatMoney(total) },
   {
     title: 'Payment',
     sortKey: 'paymentStatus',
     cell: ({ paymentStatus, paymentMethod }) => (
-      <>
+      <span>
         <Badge tone={paymentStatus === 'success' ? 'good' : 'wait'}>{PAYMENT_STATUSES[paymentStatus]}</Badge>
-        <span className="block pt-1 text-xs text-muted">{PAYMENT_METHODS[paymentMethod]}</span>
-      </>
+        <span className="block text-sm text-muted">{PAYMENT_METHODS[paymentMethod]}</span>
+      </span>
     ),
   },
   {

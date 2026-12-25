@@ -1,11 +1,11 @@
 'use client';
 
-import { FaEye } from 'react-icons/fa';
+import { LuEye } from 'react-icons/lu';
 import { Badge } from '@/components/ui/Badge';
 import { IconLink } from '@/components/ui/Button';
 import type { Column } from '@/components/ui/DataTable';
 import { ListPage } from '@/components/ui/ListPage';
-import { Thumbnail } from '@/components/ui/Thumbnail';
+import { PictureName } from '@/components/ui/PictureName';
 import { usePanel } from '@/features/auth/PanelContext';
 import { useListState } from '@/hooks/useListState';
 import type { ProductStock } from '@/types/api';
@@ -15,11 +15,14 @@ const totalOf = ({ stockData }: ProductStock, type: 'stockIn' | 'stockOut') =>
   stockData?.find((total) => total.type === type)?.totalCount ?? 0;
 
 const columns: Column<ProductStock>[] = [
-  { title: 'Picture', cell: ({ imageURL }) => <Thumbnail src={imageURL?.[0]} /> },
-  { title: 'Product', sortKey: 'productName', cell: ({ productName }) => productName },
-  { title: 'Added', cell: (product) => totalOf(product, 'stockIn') },
-  { title: 'Sold', cell: (product) => totalOf(product, 'stockOut') },
-  { title: 'In stock', sortKey: 'stock', cell: ({ stock }) => (stock ? stock : <Badge tone="bad">None</Badge>) },
+  {
+    title: 'Product',
+    sortKey: 'productName',
+    cell: ({ productName, imageURL }) => <PictureName src={imageURL?.[0]}>{productName}</PictureName>,
+  },
+  { title: 'Added', isNumber: true, cell: (product) => totalOf(product, 'stockIn') },
+  { title: 'Sold', isNumber: true, cell: (product) => totalOf(product, 'stockOut') },
+  { title: 'In stock', isNumber: true, sortKey: 'stock', cell: ({ stock }) => (stock ? stock : <Badge tone="bad">None</Badge>) },
 ];
 
 export function InventoryScreen() {
@@ -35,7 +38,7 @@ export function InventoryScreen() {
       searchLabel="product"
       rowActions={({ slug, productName }) => (
         <IconLink label={`Stock of ${productName}`} href={`${base}/inventory/${slug}`}>
-          <FaEye aria-hidden />
+          <LuEye aria-hidden />
         </IconLink>
       )}
     />

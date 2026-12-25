@@ -1,12 +1,18 @@
 const TONES = {
-  good: 'bg-good/10 text-good',
-  wait: 'bg-wait/10 text-wait',
-  bad: 'bg-danger/10 text-danger',
-  plain: 'bg-line text-ink',
+  good: 'bg-good',
+  wait: 'bg-brand',
+  bad: 'bg-danger',
+  plain: 'bg-muted',
 };
 
 export type Tone = keyof typeof TONES;
 
+/** The state of something: a coloured dot and its name. */
 export function Badge({ tone = 'plain', children }: { tone?: Tone; children: string }) {
-  return <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-bold whitespace-nowrap ${TONES[tone]}`}>{children}</span>;
+  return (
+    <span className="inline-flex items-center gap-2 whitespace-nowrap">
+      <span aria-hidden className={`size-2 rounded-full ${TONES[tone]}`} />
+      {children}
+    </span>
+  );
 }

@@ -1,12 +1,12 @@
 'use client';
 
-import { FaBoxes, FaPlus, FaRegEdit } from 'react-icons/fa';
+import { LuWarehouse, LuPlus, LuPencil } from 'react-icons/lu';
 import { Badge } from '@/components/ui/Badge';
 import { Button, ButtonLink, IconLink } from '@/components/ui/Button';
 import type { Column } from '@/components/ui/DataTable';
 import { ListPage } from '@/components/ui/ListPage';
 import { StatusToggle } from '@/components/ui/StatusToggle';
-import { Thumbnail } from '@/components/ui/Thumbnail';
+import { PictureName } from '@/components/ui/PictureName';
 import { usePanel } from '@/features/auth/PanelContext';
 import { useListState } from '@/hooks/useListState';
 import { formatMoney } from '@/lib/format';
@@ -31,22 +31,27 @@ export function ProductsScreen() {
     notify(update({ slug, body: { approvalStatus: 'approved' } }).unwrap(), 'Customers can see this product now');
 
   const columns: Column<Product>[] = [
-    { title: 'Picture', cell: ({ imageURL }) => <Thumbnail src={imageURL?.[0]} /> },
-    { title: 'Name', sortKey: 'productName', cell: ({ productName }) => <span className="line-clamp-2 min-w-40">{productName}</span> },
+    {
+      title: 'Name',
+      sortKey: 'productName',
+      cell: ({ productName, imageURL }) => <PictureName src={imageURL?.[0]}>{productName}</PictureName>,
+    },
     {
       title: 'Price',
+      isNumber: true,
       sortKey: 'price',
       cell: ({ price, offerPrice }) =>
         offerPrice ? (
-          <>
+          <span>
             {formatMoney(offerPrice)} <del className="text-muted">{formatMoney(price)}</del>
-          </>
+          </span>
         ) : (
           formatMoney(price)
         ),
     },
     {
       title: 'Stock',
+      isNumber: true,
       sortKey: 'stock',
       cell: ({ stock }) => (stock ? stock : <Badge tone="bad">None</Badge>),
     },
@@ -57,7 +62,7 @@ export function ProductsScreen() {
         approvalStatus === 'approved' ? (
           <Badge tone="good">Approved</Badge>
         ) : isAdmin ? (
-          <Button variant="outline" aria-label={`Approve ${productName}`} onClick={() => approve(slug)}>
+          <Button variant="outline" size="small" aria-label={`Approve ${productName}`} onClick={() => approve(slug)}>
             Approve
           </Button>
         ) : (
@@ -90,17 +95,17 @@ export function ProductsScreen() {
         <>
           <ImportProducts />
           <ButtonLink href={`${base}/products/new`}>
-            <FaPlus aria-hidden /> Add product
+            <LuPlus aria-hidden /> Add product
           </ButtonLink>
         </>
       }
       rowActions={({ slug, productName }) => (
         <>
           <IconLink label={`Edit ${productName}`} href={`${base}/products/${slug}`}>
-            <FaRegEdit aria-hidden />
+            <LuPencil aria-hidden />
           </IconLink>
           <IconLink label={`Stock of ${productName}`} href={`${base}/inventory/${slug}`}>
-            <FaBoxes aria-hidden />
+            <LuWarehouse aria-hidden />
           </IconLink>
         </>
       )}

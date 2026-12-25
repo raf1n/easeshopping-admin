@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FaUpload } from 'react-icons/fa';
+import { LuUpload } from 'react-icons/lu';
 import toast from 'react-hot-toast';
 import { uploadImage } from '@/lib/uploadImage';
 
@@ -23,9 +23,9 @@ export function UploadButton({ label, onUploaded }: { label: string; onUploaded:
   return (
     <label
       title={label}
-      className="grid size-10 shrink-0 cursor-pointer place-items-center rounded bg-brand text-white has-disabled:opacity-50 has-focus-visible:outline-2"
+      className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg border border-line text-[17px] transition-colors hover:border-ink has-disabled:opacity-50 has-focus-visible:outline-2"
     >
-      <FaUpload aria-hidden />
+      <LuUpload aria-hidden />
       <input
         type="file"
         accept="image/*"

@@ -1,7 +1,6 @@
 'use client';
 
 import { skipToken } from '@reduxjs/toolkit/query';
-import { ButtonLink } from '@/components/ui/Button';
 import { PageTitle } from '@/components/ui/PageTitle';
 import { Query } from '@/components/ui/Query';
 import { usePanel } from '@/features/auth/PanelContext';
@@ -17,11 +16,7 @@ export function ProductScreen({ slug }: { slug?: string }) {
 
   return (
     <>
-      <PageTitle title={slug ? 'Edit product' : 'Add product'}>
-        <ButtonLink variant="outline" href={`${base}/products`}>
-          All products
-        </ButtonLink>
-      </PageTitle>
+      <PageTitle title={slug ? 'Edit product' : 'Add product'} back={{ label: 'All products', href: `${base}/products` }} />
       <Query of={choices}>
         {(loaded) =>
           slug ? (
