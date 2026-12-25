@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: var(--font-nunito), sans-serif;
+  --color-brand: #5263dd;
+  --color-brand-dark: #3d4cbb;
+  --color-ink: #34395e;
+  --color-muted: #646b76;
+  --color-line: #e4e6ef;
+  --color-surface: #f4f6f9;
+  --color-danger: #cf3038;
+  --color-good: #1f7a4d;
+  --color-wait: #96590a;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-sm text-ink;
+  }
+
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@utility card {
+  @apply rounded bg-white shadow-[0_4px_8px_rgb(0_0_0/0.03)];
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+}
