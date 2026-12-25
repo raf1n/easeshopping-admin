@@ -1987,6 +1987,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Call this once for each picture. */
+        post: operations["uploads_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2717,6 +2734,8 @@ export interface components {
             updatedAt: string;
         };
         Order: {
+            /** @enum {string} */
+            paymentStatus: "pending" | "success";
             slug: string;
             userSlug: string;
             userData?: components["schemas"]["User"];
@@ -2732,8 +2751,6 @@ export interface components {
             transactionId: string;
             /** @enum {string} */
             orderStatus: "pending" | "in_progress" | "delivered" | "completed" | "declined" | "cancelled";
-            /** @enum {string} */
-            paymentStatus: "pending" | "success";
             address: components["schemas"]["UserAddress"];
             /** @description True once a declined or cancelled order has returned its stock. */
             stockReleased: boolean;
@@ -2786,6 +2803,8 @@ export interface components {
             quantity: number;
         };
         OrderDetails: {
+            /** @enum {string} */
+            paymentStatus: "pending" | "success";
             id: string;
             /** Format: date-time */
             createdAt: string;
@@ -2803,8 +2822,6 @@ export interface components {
             transactionId: string;
             /** @enum {string} */
             orderStatus: "pending" | "in_progress" | "delivered" | "completed" | "declined" | "cancelled";
-            /** @enum {string} */
-            paymentStatus: "pending" | "success";
             address: components["schemas"]["UserAddress"];
             /** @description True once a declined or cancelled order has returned its stock. */
             stockReleased: boolean;
@@ -2824,6 +2841,8 @@ export interface components {
             role: "buyer" | "seller" | "admin";
         };
         OrderWithCustomer: {
+            /** @enum {string} */
+            paymentStatus: "pending" | "success";
             id: string;
             /** Format: date-time */
             createdAt: string;
@@ -2841,8 +2860,6 @@ export interface components {
             transactionId: string;
             /** @enum {string} */
             orderStatus: "pending" | "in_progress" | "delivered" | "completed" | "declined" | "cancelled";
-            /** @enum {string} */
-            paymentStatus: "pending" | "success";
             address: components["schemas"]["UserAddress"];
             /** @description True once a declined or cancelled order has returned its stock. */
             stockReleased: boolean;
@@ -2855,6 +2872,8 @@ export interface components {
             total: number;
         };
         SellerOrder: {
+            /** @enum {string} */
+            paymentStatus: "pending" | "success";
             id: string;
             /** Format: date-time */
             createdAt: string;
@@ -2868,8 +2887,6 @@ export interface components {
             paymentMethod: "ssl" | "cod" | "bKash";
             /** @enum {string} */
             orderStatus: "pending" | "in_progress" | "delivered" | "completed" | "declined" | "cancelled";
-            /** @enum {string} */
-            paymentStatus: "pending" | "success";
             address: components["schemas"]["UserAddress"];
             /** @description True once a declined or cancelled order has returned its stock. */
             stockReleased: boolean;
@@ -2882,6 +2899,8 @@ export interface components {
             total: number;
         };
         SellerOrderDetails: {
+            /** @enum {string} */
+            paymentStatus: "pending" | "success";
             id: string;
             /** Format: date-time */
             createdAt: string;
@@ -2895,8 +2914,6 @@ export interface components {
             paymentMethod: "ssl" | "cod" | "bKash";
             /** @enum {string} */
             orderStatus: "pending" | "in_progress" | "delivered" | "completed" | "declined" | "cancelled";
-            /** @enum {string} */
-            paymentStatus: "pending" | "success";
             address: components["schemas"]["UserAddress"];
             /** @description True once a declined or cancelled order has returned its stock. */
             stockReleased: boolean;
@@ -3689,6 +3706,12 @@ export interface components {
             reviewCount: number;
             reportedCount: number;
             sales: components["schemas"]["SalesByPeriod"];
+        };
+        UploadForm: {
+            fields: {
+                [key: string]: string;
+            };
+            url: string;
         };
     };
     responses: never;
@@ -7845,6 +7868,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SellerSummary"];
+                };
+            };
+        };
+    };
+    uploads_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UploadForm"];
                 };
             };
         };

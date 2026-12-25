@@ -1,23 +1,15 @@
 'use client';
 
-import { useState } from 'react';
 import { LuUpload } from 'react-icons/lu';
-import toast from 'react-hot-toast';
-import { uploadImage } from '@/lib/uploadImage';
+import { notify } from '@/lib/notify';
+import { ACCEPTED_IMAGES, useUploadImageMutation } from '../uploadsApi';
 
 export function UploadButton({ label, onUploaded }: { label: string; onUploaded: (url: string) => void }) {
-  const [isUploading, setIsUploading] = useState(false);
+  const [uploadImage, { isLoading: isUploading }] = useUploadImageMutation();
 
   const upload = async (file?: File) => {
     if (!file) return;
-    setIsUploading(true);
-    try {
-      onUploaded(await uploadImage(file));
-    } catch (error) {
-      toast.error((error as Error).message);
-    } finally {
-      setIsUploading(false);
-    }
+    await notify(uploadImage(file).unwrap().then(onUploaded));
   };
 
   return (
@@ -28,7 +20,7 @@ export function UploadButton({ label, onUploaded }: { label: string; onUploaded:
       <LuUpload aria-hidden />
       <input
         type="file"
-        accept="image/*"
+        accept={ACCEPTED_IMAGES}
         aria-label={label}
         disabled={isUploading}
         onChange={(event) => upload(event.target.files?.[0])}

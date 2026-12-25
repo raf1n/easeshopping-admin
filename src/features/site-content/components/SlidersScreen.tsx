@@ -3,7 +3,7 @@
 import type { Column } from '@/components/ui/DataTable';
 import { NumberField, StatusField, TextField } from '@/components/ui/Field';
 import { FormModal } from '@/components/ui/FormModal';
-import { ImageField } from '@/components/ui/ImageField';
+import { ImageField } from '@/features/uploads/components/ImageField';
 import { ListPage } from '@/components/ui/ListPage';
 import { StatusToggle } from '@/components/ui/StatusToggle';
 import { PictureName } from '@/components/ui/PictureName';

@@ -1,9 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { canUploadImages } from '@/lib/uploadImage';
-import { TextField } from './Field';
-import { Picture } from './Picture';
+import { TextField } from '@/components/ui/Field';
+import { Picture } from '@/components/ui/Picture';
 import { UploadButton } from './UploadButton';
 
 interface ImageFieldProps {
@@ -28,7 +27,7 @@ export function ImageField({ label, name, defaultValue }: ImageFieldProps) {
         value={url}
         onChange={(event) => setUrl(event.target.value)}
       />
-      {canUploadImages && <UploadButton label={`Upload ${label.toLowerCase()}`} onUploaded={setUrl} />}
+      <UploadButton label={`Upload ${label.toLowerCase()}`} onUploaded={setUrl} />
     </div>
   );
 }

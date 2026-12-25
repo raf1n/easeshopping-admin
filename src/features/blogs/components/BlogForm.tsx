@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { CheckField, SelectField, StatusField, TextArea, TextField } from '@/components/ui/Field';
 import { FormPage, FormSection } from '@/components/ui/FormPage';
-import { ImageField } from '@/components/ui/ImageField';
+import { ImageField } from '@/features/uploads/components/ImageField';
 import { usePanel } from '@/features/auth/PanelContext';
 import { optionsFrom, withCurrent } from '@/lib/options';
 import type { Blog, BlogCategory, BlogInput, Status } from '@/types/api';

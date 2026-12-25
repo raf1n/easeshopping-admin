@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { ButtonLink } from '@/components/ui/Button';
 import { TextArea, TextField } from '@/components/ui/Field';
 import { FormPage, FormSection } from '@/components/ui/FormPage';
-import { ImageField } from '@/components/ui/ImageField';
+import { ImageField } from '@/features/uploads/components/ImageField';
 import { PageTitle } from '@/components/ui/PageTitle';
 import { Query } from '@/components/ui/Query';
 import { usePanel } from '@/features/auth/PanelContext';

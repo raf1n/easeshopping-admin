@@ -69,6 +69,7 @@ export type SubCategoryInput = Schemas['CreateSubCategoryDto'];
 export type Subscriber = Schemas['SubscriberRecord'];
 export type Tokens = Schemas['TokensResponse'];
 export type User = Omit<Schemas['User'], 'shop'> & { shop?: Shop | null };
+export type UploadForm = Schemas['UploadForm'];
 export type Withdraw = Schemas['WithdrawDetails'];
 export type WithdrawMethod = Schemas['WithdrawMethod'];
 export type WithdrawMethodInput = Schemas['CreateWithdrawMethodDto'];

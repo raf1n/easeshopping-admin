@@ -2,7 +2,7 @@
 
 import { StatusField, TextField } from '@/components/ui/Field';
 import { FormCard } from '@/components/ui/FormCard';
-import { ImageField } from '@/components/ui/ImageField';
+import { ImageField } from '@/features/uploads/components/ImageField';
 import { PageTitle } from '@/components/ui/PageTitle';
 import { Query } from '@/components/ui/Query';
 import type { Advertisement } from '@/types/api';
