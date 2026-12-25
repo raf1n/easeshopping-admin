@@ -20,9 +20,9 @@ export function CouponsScreen() {
 
   const columns: Column<Coupon>[] = [
     { title: 'Name', sortKey: 'name', cell: ({ name }) => name },
-    { title: 'Code', sortKey: 'code', cell: ({ code }) => <code className="font-bold">{code}</code> },
-    { title: 'Discount', cell: ({ discount: { role, value } }) => (role === 'percent' ? `${value}%` : formatMoney(value)) },
-    { title: 'Smallest order', sortKey: 'minimumPurchase', cell: ({ minimumPurchase }) => formatMoney(minimumPurchase ?? 0) },
+    { title: 'Code', sortKey: 'code', cell: ({ code }) => <code className="font-sans font-semibold">{code}</code> },
+    { title: 'Discount', isNumber: true, cell: ({ discount: { role, value } }) => (role === 'percent' ? `${value}%` : formatMoney(value)) },
+    { title: 'Smallest order', isNumber: true, sortKey: 'minimumPurchase', cell: ({ minimumPurchase }) => formatMoney(minimumPurchase ?? 0) },
     { title: 'Used', sortKey: 'applyQty', cell: ({ applyQty, itemsNumber }) => `${applyQty} of ${itemsNumber}` },
     {
       title: 'Last day',

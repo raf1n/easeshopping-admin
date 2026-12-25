@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FaFileCsv } from 'react-icons/fa';
+import { LuFileUp } from 'react-icons/lu';
 import { Button } from '@/components/ui/Button';
 import { FormModal } from '@/components/ui/FormModal';
 import { useGetChoicesQuery } from '@/features/categories/choicesApi';
@@ -31,7 +31,7 @@ export function ImportProducts() {
   return (
     <>
       <Button variant="outline" onClick={() => setIsOpen(true)}>
-        <FaFileCsv aria-hidden /> Import
+        <LuFileUp aria-hidden /> Import
       </Button>
       {isOpen && (
         <FormModal
@@ -43,7 +43,7 @@ export function ImportProducts() {
         >
           <p>
             Choose a CSV file of at most 2 MB, with one product in each row. Either every row is imported, or none.{' '}
-            <a href={TEMPLATE} download="products.csv" className="text-brand underline">
+            <a href={TEMPLATE} download="products.csv" className="link">
               Download an empty file with the right columns
             </a>
             .
@@ -59,7 +59,7 @@ export function ImportProducts() {
             aria-label="CSV file"
             required
             onChange={(event) => setFile(event.target.files?.[0])}
-            className="w-full"
+            className="w-full rounded-lg bg-surface p-2 text-muted file:mr-3 file:h-9 file:cursor-pointer file:rounded-lg file:border-0 file:bg-white file:px-4 file:font-semibold file:text-ink file:shadow-card"
           />
         </FormModal>
       )}
@@ -77,7 +77,7 @@ function Codes() {
   ];
   return groups.map(({ title, rows = [] }) => (
     <details key={title}>
-      <summary className="font-semibold">{title}</summary>
+      <summary className="font-medium">{title}</summary>
       <dl className="mt-1 max-h-40 overflow-y-auto pl-4">
         {rows.map(([name, code]) => (
           <div key={code} className="flex gap-2">

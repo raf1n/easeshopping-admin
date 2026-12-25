@@ -1,6 +1,6 @@
 'use client';
 
-import { FaEye } from 'react-icons/fa';
+import { LuEye } from 'react-icons/lu';
 import { IconLink } from '@/components/ui/Button';
 import type { Column } from '@/components/ui/DataTable';
 import { ListPage } from '@/components/ui/ListPage';
@@ -41,7 +41,7 @@ export function CustomersScreen() {
       filter={PERSON_FILTER}
       rowActions={(user) => (
         <IconLink label={`Open ${nameOfPerson(user)}`} href={`/admin/customers/${user.slug}`}>
-          <FaEye aria-hidden />
+          <LuEye aria-hidden />
         </IconLink>
       )}
       onDelete={({ slug }) => remove(slug).unwrap()}

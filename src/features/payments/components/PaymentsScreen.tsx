@@ -19,13 +19,13 @@ const columns: Column<Payment>[] = [
   {
     title: 'Order',
     cell: ({ orderSlug }) => (
-      <Link href={`/admin/orders/${orderSlug}`} className="break-all text-brand hover:underline">
+      <Link href={`/admin/orders/${orderSlug}`} className="break-all link">
         {orderSlug}
       </Link>
     ),
   },
   { title: 'Date', sortKey: 'createdAt', cell: ({ createdAt }) => formatDate(createdAt) },
-  { title: 'Amount', sortKey: 'amount', cell: ({ amount }) => formatMoney(amount) },
+  { title: 'Amount', isNumber: true, sortKey: 'amount', cell: ({ amount }) => formatMoney(amount) },
   {
     title: 'Status',
     sortKey: 'status',
@@ -51,10 +51,10 @@ export function PaymentsScreen() {
       rowActions={({ id, status }) =>
         status === 'needs_review' && (
           <>
-            <Button variant="outline" disabled={isLoading} onClick={() => mark(id, 'refunded')}>
+            <Button variant="outline" size="small" disabled={isLoading} onClick={() => mark(id, 'refunded')}>
               Refunded
             </Button>
-            <Button variant="outline" disabled={isLoading} onClick={() => mark(id, 'resolved')}>
+            <Button variant="outline" size="small" disabled={isLoading} onClick={() => mark(id, 'resolved')}>
               Resolved
             </Button>
           </>

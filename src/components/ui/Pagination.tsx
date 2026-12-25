@@ -13,7 +13,7 @@ export function Pagination({ page, pageSize, total, onChange }: PaginationProps)
   if (pages < 2) return null;
 
   return (
-    <nav aria-label="Pages" className="flex items-center justify-between gap-4 p-4">
+    <nav aria-label="Pages" className="flex items-center justify-between gap-4 pt-4">
       <span className="text-muted">
         Page {page + 1} of {pages}, {total} in total
       </span>

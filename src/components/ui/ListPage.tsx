@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { FaPlus, FaRegEdit, FaTrash } from 'react-icons/fa';
+import { LuPencil, LuPlus, LuTrash2 } from 'react-icons/lu';
 import type { ListControls } from '@/hooks/useListState';
 import { PAGE_SIZE } from '@/lib/config';
 import { notify } from '@/lib/notify';
@@ -17,6 +17,8 @@ import { Empty } from './Status';
 
 interface ListPageProps<Row> {
   title: string;
+  /** 2 when the page has another heading above. */
+  level?: 1 | 2;
   list: ListControls;
   /** What a `use…Query` hook answers: one page of records, or all of them. */
   result: QueryResult<Page<Row> | Row[]>;
@@ -41,6 +43,7 @@ type OpenDialog<Row> = { kind: 'add' } | { kind: 'edit' | 'delete'; row: Row } |
 /** A page with one table: search, filter, sorting, pages, and dialogs to add, edit and delete. */
 export function ListPage<Row extends { id: string }>({
   title,
+  level,
   list,
   result,
   columns,
@@ -66,17 +69,18 @@ export function ListPage<Row extends { id: string }>({
 
   const actionColumn: Column<Row> = {
     title: 'Actions',
+    isTitleHidden: true,
     cell: (row) => (
-      <div className="flex gap-2">
+      <div className="flex items-center gap-1 max-sm:-ml-2 sm:justify-end">
         {rowActions?.(row)}
         {form && (
           <IconButton label={`Edit ${nameOf(row)}`} onClick={() => setDialog({ kind: 'edit', row })}>
-            <FaRegEdit aria-hidden />
+            <LuPencil aria-hidden />
           </IconButton>
         )}
         {onDelete && canDelete(row) && (
           <IconButton label={`Delete ${nameOf(row)}`} tone="danger" onClick={() => setDialog({ kind: 'delete', row })}>
-            <FaTrash aria-hidden />
+            <LuTrash2 aria-hidden />
           </IconButton>
         )}
       </div>
@@ -86,16 +90,15 @@ export function ListPage<Row extends { id: string }>({
 
   return (
     <>
-      <PageTitle title={title}>
+      <PageTitle title={title} level={level}>
         {actions}
         {form && (
           <Button onClick={() => setDialog({ kind: 'add' })}>
-            <FaPlus aria-hidden /> {form.addLabel}
+            <LuPlus aria-hidden /> {form.addLabel}
           </Button>
         )}
       </PageTitle>
-      <div className="card">
-        <ListToolbar list={list} searchLabel={searchLabel} filter={filter} />
+      <ListToolbar list={list} searchLabel={searchLabel} filter={filter} />
         <Query of={result}>
           {(data) => {
             const { items, total } = Array.isArray(data) ? { items: data, total: 0 } : data;
@@ -108,7 +111,6 @@ export function ListPage<Row extends { id: string }>({
             );
           }}
         </Query>
-      </div>
       {dialog?.kind === 'add' && form?.render(undefined, close)}
       {dialog?.kind === 'edit' && form?.render(dialog.row, close)}
       {dialog?.kind === 'delete' && (

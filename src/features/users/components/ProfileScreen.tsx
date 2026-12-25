@@ -24,7 +24,7 @@ export function ProfileScreen() {
   return (
     <>
       <PageTitle title="Your profile" />
-      <div className="grid items-start gap-6 xl:grid-cols-2">
+      <div className="grid items-start gap-6 xl:max-w-5xl xl:grid-cols-2">
         <Query of={useGetUserQuery(user.slug)}>
           {({ email, fullName, phone, avatar }) => (
             <FormCard title="Personal details" save={save}>

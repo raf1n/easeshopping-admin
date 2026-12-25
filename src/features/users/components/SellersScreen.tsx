@@ -19,7 +19,7 @@ export function SellersScreen() {
     {
       title: 'Shop',
       cell: ({ slug, shop }) => (
-        <a href={`${SHOP_URL}/sellers/${slug}`} target="_blank" rel="noopener" className="text-brand hover:underline">
+        <a href={`${SHOP_URL}/sellers/${slug}`} target="_blank" rel="noopener" className="link">
           {shop?.shopName || 'Open the shop'}
         </a>
       ),

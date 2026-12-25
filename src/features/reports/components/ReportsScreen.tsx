@@ -20,7 +20,7 @@ export function ReportsScreen() {
       title: 'Product',
       sortKey: 'productName',
       cell: ({ productSlug, reportedProducts }) => (
-        <Link href={`${base}/products/${productSlug}`} className="text-brand hover:underline">
+        <Link href={`${base}/products/${productSlug}`} className="link">
           {reportedProducts?.productName ?? productSlug}
         </Link>
       ),

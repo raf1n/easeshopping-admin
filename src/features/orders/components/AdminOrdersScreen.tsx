@@ -1,6 +1,6 @@
 'use client';
 
-import { FaEye } from 'react-icons/fa';
+import { LuEye } from 'react-icons/lu';
 import { IconLink } from '@/components/ui/Button';
 import { ListPage } from '@/components/ui/ListPage';
 import { useListState } from '@/hooks/useListState';
@@ -23,7 +23,7 @@ export function AdminOrdersScreen() {
       filter={{ label: 'Status', options: ORDER_STATUSES }}
       rowActions={({ slug }) => (
         <IconLink label={`Open ${slug}`} href={`/admin/orders/${slug}`}>
-          <FaEye aria-hidden />
+          <LuEye aria-hidden />
         </IconLink>
       )}
       onDelete={({ slug }) => remove(slug).unwrap()}

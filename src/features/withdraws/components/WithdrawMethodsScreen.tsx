@@ -25,9 +25,9 @@ export function WithdrawMethodsScreen() {
 
   const columns: Column<WithdrawMethod>[] = [
     { title: 'Name', sortKey: 'name', cell: ({ name }) => name },
-    { title: 'Smallest amount', sortKey: 'min', cell: ({ min }) => formatMoney(min) },
-    { title: 'Largest amount', sortKey: 'max', cell: ({ max }) => formatMoney(max) },
-    { title: 'Charge', sortKey: 'charge', cell: ({ charge }) => `${charge}%` },
+    { title: 'Smallest amount', isNumber: true, sortKey: 'min', cell: ({ min }) => formatMoney(min) },
+    { title: 'Largest amount', isNumber: true, sortKey: 'max', cell: ({ max }) => formatMoney(max) },
+    { title: 'Charge', isNumber: true, sortKey: 'charge', cell: ({ charge }) => `${charge}%` },
     {
       title: 'Status',
       sortKey: 'status',

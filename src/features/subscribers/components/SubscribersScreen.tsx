@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import toast from 'react-hot-toast';
-import { FaEnvelope } from 'react-icons/fa';
+import { LuMail } from 'react-icons/lu';
 import { Button } from '@/components/ui/Button';
 import type { Column } from '@/components/ui/DataTable';
 import { TextArea, TextField } from '@/components/ui/Field';
@@ -33,7 +33,7 @@ export function SubscribersScreen() {
         searchLabel="email"
         actions={
           <Button onClick={() => setIsWriting(true)}>
-            <FaEnvelope aria-hidden /> Write to all
+            <LuMail aria-hidden /> Write to all
           </Button>
         }
         onDelete={({ slug }) => remove(slug).unwrap()}

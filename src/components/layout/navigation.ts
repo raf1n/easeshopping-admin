@@ -1,17 +1,17 @@
 import type { IconType } from 'react-icons';
 import {
-  FaBlog,
-  FaBoxOpen,
-  FaBullhorn,
-  FaCommentDots,
-  FaFire,
-  FaListUl,
-  FaMoneyCheckAlt,
-  FaShoppingCart,
-  FaStore,
-  FaUsers,
-  FaWallet,
-} from 'react-icons/fa';
+  LuNewspaper,
+  LuPackage,
+  LuGlobe,
+  LuMessageSquare,
+  LuTag,
+  LuFolderTree,
+  LuBanknote,
+  LuShoppingBag,
+  LuStore,
+  LuUsers,
+  LuWallet,
+} from 'react-icons/lu';
 import type { StaffRole } from '@/features/auth/panelPath';
 
 export interface NavLink {
@@ -28,7 +28,7 @@ export interface NavGroup {
 const ADMIN: NavGroup[] = [
   {
     label: 'Orders',
-    Icon: FaShoppingCart,
+    Icon: LuShoppingBag,
     links: [
       { label: 'Orders', href: '/admin/orders' },
       { label: 'Payments', href: '/admin/payments' },
@@ -36,7 +36,7 @@ const ADMIN: NavGroup[] = [
   },
   {
     label: 'Categories',
-    Icon: FaListUl,
+    Icon: LuFolderTree,
     links: [
       { label: 'Categories', href: '/admin/categories' },
       { label: 'Subcategories', href: '/admin/sub-categories' },
@@ -47,7 +47,7 @@ const ADMIN: NavGroup[] = [
   },
   {
     label: 'Products',
-    Icon: FaBoxOpen,
+    Icon: LuPackage,
     links: [
       { label: 'Products', href: '/admin/products' },
       { label: 'Inventory', href: '/admin/inventory' },
@@ -58,7 +58,7 @@ const ADMIN: NavGroup[] = [
   },
   {
     label: 'Offers',
-    Icon: FaFire,
+    Icon: LuTag,
     links: [
       { label: 'Flash sale', href: '/admin/flash-sale' },
       { label: 'Coupons', href: '/admin/coupons' },
@@ -66,7 +66,7 @@ const ADMIN: NavGroup[] = [
   },
   {
     label: 'Withdrawals',
-    Icon: FaWallet,
+    Icon: LuWallet,
     links: [
       { label: 'Withdrawals', href: '/admin/withdraws' },
       { label: 'Withdraw methods', href: '/admin/withdraw-methods' },
@@ -74,7 +74,7 @@ const ADMIN: NavGroup[] = [
   },
   {
     label: 'People',
-    Icon: FaUsers,
+    Icon: LuUsers,
     links: [
       { label: 'Customers', href: '/admin/customers' },
       { label: 'Sellers', href: '/admin/sellers' },
@@ -85,7 +85,7 @@ const ADMIN: NavGroup[] = [
   },
   {
     label: 'Website',
-    Icon: FaBullhorn,
+    Icon: LuGlobe,
     links: [
       { label: 'Sliders', href: '/admin/sliders' },
       { label: 'Advertisements', href: '/admin/advertisements' },
@@ -94,7 +94,7 @@ const ADMIN: NavGroup[] = [
   },
   {
     label: 'Blog',
-    Icon: FaBlog,
+    Icon: LuNewspaper,
     links: [
       { label: 'Posts', href: '/admin/blogs' },
       { label: 'Blog categories', href: '/admin/blog-categories' },
@@ -104,10 +104,10 @@ const ADMIN: NavGroup[] = [
 ];
 
 const SELLER: NavGroup[] = [
-  { label: 'Orders', Icon: FaShoppingCart, links: [{ label: 'Orders', href: '/seller/orders' }] },
+  { label: 'Orders', Icon: LuShoppingBag, links: [{ label: 'Orders', href: '/seller/orders' }] },
   {
     label: 'Products',
-    Icon: FaBoxOpen,
+    Icon: LuPackage,
     links: [
       { label: 'Products', href: '/seller/products' },
       { label: 'Inventory', href: '/seller/inventory' },
@@ -115,14 +115,14 @@ const SELLER: NavGroup[] = [
   },
   {
     label: 'Feedback',
-    Icon: FaCommentDots,
+    Icon: LuMessageSquare,
     links: [
       { label: 'Reviews', href: '/seller/reviews' },
       { label: 'Reports', href: '/seller/reports' },
     ],
   },
-  { label: 'Money', Icon: FaMoneyCheckAlt, links: [{ label: 'Withdrawals', href: '/seller/withdraws' }] },
-  { label: 'Shop', Icon: FaStore, links: [{ label: 'Shop profile', href: '/seller/shop' }] },
+  { label: 'Money', Icon: LuBanknote, links: [{ label: 'Withdrawals', href: '/seller/withdraws' }] },
+  { label: 'Shop', Icon: LuStore, links: [{ label: 'Shop profile', href: '/seller/shop' }] },
 ];
 
 export const NAVIGATION: Record<StaffRole, NavGroup[]> = { admin: ADMIN, seller: SELLER };

@@ -10,7 +10,7 @@ import { usePanel } from '@/features/auth/PanelContext';
 import { useListState } from '@/hooks/useListState';
 import type { User } from '@/types/api';
 import { useState } from 'react';
-import { FaPlus } from 'react-icons/fa';
+import { LuPlus } from 'react-icons/lu';
 import {
   useAddAdminMutation,
   useDeleteAdminMutation,
@@ -56,7 +56,7 @@ export function AdminsScreen() {
         searchLabel="name"
         actions={
           <Button onClick={() => setIsAdding(true)}>
-            <FaPlus aria-hidden /> Add admin
+            <LuPlus aria-hidden /> Add admin
           </Button>
         }
         onDelete={({ slug }) => remove(slug).unwrap()}

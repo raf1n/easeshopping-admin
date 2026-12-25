@@ -17,7 +17,7 @@ export function ImageField({ label, name, defaultValue }: ImageFieldProps) {
   const [url, setUrl] = useState(defaultValue ?? '');
   return (
     <div className="flex items-end gap-3">
-      <span className="relative block size-16 shrink-0 overflow-hidden rounded border border-line bg-white">
+      <span className="relative block size-16 shrink-0 overflow-hidden rounded-lg bg-surface">
         <Picture src={url} alt="" fill sizes="64px" className="object-contain" />
       </span>
       <TextField

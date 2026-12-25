@@ -1,14 +1,15 @@
 'use client';
 
-import { FaEye } from 'react-icons/fa';
+import { LuEye } from 'react-icons/lu';
 import { IconLink } from '@/components/ui/Button';
+import { Figures } from '@/components/ui/Figures';
 import { ListPage } from '@/components/ui/ListPage';
 import { PageTitle } from '@/components/ui/PageTitle';
 import { Query } from '@/components/ui/Query';
-import { StatCard } from '@/components/ui/StatCard';
 import { orderColumns } from '@/features/orders/components/orderColumns';
 import { useListState } from '@/hooks/useListState';
 import { useGetAdminSummaryQuery } from '../dashboardApi';
+import { OrdersOverview } from './OrdersOverview';
 
 export function AdminDashboard() {
   const list = useListState();
@@ -18,29 +19,31 @@ export function AdminDashboard() {
       <PageTitle title="Dashboard" />
       <Query of={summary}>
         {(counts) => (
-          <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-            <StatCard label="Orders" value={counts.allOrdersCount} href="/admin/orders" />
-            <StatCard label="Pending orders" value={counts.pendingOrdersCount} href="/admin/orders?filter=pending" />
-            <StatCard label="Completed orders" value={counts.completedOrdersCount} href="/admin/orders?filter=completed" />
-            <StatCard label="Declined orders" value={counts.declinedOrdersCount} href="/admin/orders?filter=declined" />
-            <StatCard label="Accounts" value={counts.usersCount} />
-            <StatCard label="Products" value={counts.productCount} href="/admin/products" />
-            <StatCard label="Brands" value={counts.brandCount} href="/admin/brands" />
-            <StatCard label="Categories" value={counts.categoryCount} href="/admin/categories" />
-            <StatCard label="Reviews" value={counts.reviewCount} href="/admin/reviews" />
-            <StatCard label="Reports" value={counts.reportedCount} href="/admin/reports" />
+          <div className="mb-10 space-y-6">
+            <OrdersOverview counts={counts} href="/admin/orders" />
+            <Figures
+              figures={[
+                { label: 'Products', value: counts.productCount, href: '/admin/products' },
+                { label: 'Brands', value: counts.brandCount, href: '/admin/brands' },
+                { label: 'Categories', value: counts.categoryCount, href: '/admin/categories' },
+                { label: 'Reviews', value: counts.reviewCount, href: '/admin/reviews' },
+                { label: 'Reports', value: counts.reportedCount, href: '/admin/reports' },
+                { label: 'Accounts', value: counts.usersCount },
+              ]}
+            />
           </div>
         )}
       </Query>
       <ListPage
         title="Orders of today"
+        level={2}
         list={list}
         result={{ ...summary, data: summary.data?.todayNewOrders }}
         columns={orderColumns}
         nameOf={({ slug }) => slug}
         rowActions={({ slug }) => (
           <IconLink label={`Open ${slug}`} href={`/admin/orders/${slug}`}>
-            <FaEye aria-hidden />
+            <LuEye aria-hidden />
           </IconLink>
         )}
       />

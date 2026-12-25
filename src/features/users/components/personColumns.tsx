@@ -1,13 +1,21 @@
 import type { Column } from '@/components/ui/DataTable';
-import { Thumbnail } from '@/components/ui/Thumbnail';
+import { Avatar } from '@/components/ui/Avatar';
 import { formatDate } from '@/lib/format';
 import type { User } from '@/types/api';
 
 export type Person = Pick<User, 'id' | 'slug' | 'avatar' | 'fullName' | 'email' | 'phone' | 'status' | 'createdAt'>;
 
 export const personColumns: Column<Person>[] = [
-  { title: 'Picture', cell: ({ avatar }) => <Thumbnail src={avatar} /> },
-  { title: 'Name', sortKey: 'fullName', cell: ({ fullName }) => fullName },
+  {
+    title: 'Name',
+    sortKey: 'fullName',
+    cell: (person) => (
+      <span className="flex min-w-44 items-center gap-3 font-medium">
+        <Avatar src={person.avatar} name={nameOfPerson(person)} />
+        {person.fullName}
+      </span>
+    ),
+  },
   { title: 'Email', sortKey: 'email', cell: ({ email }) => <span className="break-all">{email}</span> },
   { title: 'Since', sortKey: 'createdAt', cell: ({ createdAt }) => formatDate(createdAt) },
 ];

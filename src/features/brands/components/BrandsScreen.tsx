@@ -3,7 +3,7 @@
 import type { Column } from '@/components/ui/DataTable';
 import { ListPage } from '@/components/ui/ListPage';
 import { StatusToggle } from '@/components/ui/StatusToggle';
-import { Thumbnail } from '@/components/ui/Thumbnail';
+import { PictureName } from '@/components/ui/PictureName';
 import { useListState } from '@/hooks/useListState';
 import type { Brand } from '@/types/api';
 import { useDeleteBrandMutation, useGetBrandsQuery, useUpdateBrandMutation } from '../brandsApi';
@@ -15,8 +15,7 @@ export function BrandsScreen() {
   const [remove] = useDeleteBrandMutation();
 
   const columns: Column<Brand>[] = [
-    { title: 'Logo', cell: ({ logo }) => <Thumbnail src={logo} /> },
-    { title: 'Name', sortKey: 'name', cell: ({ name }) => name },
+    { title: 'Name', sortKey: 'name', cell: ({ name, logo }) => <PictureName src={logo}>{name}</PictureName> },
     {
       title: 'Status',
       sortKey: 'status',

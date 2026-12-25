@@ -1,32 +1,19 @@
 'use client';
 
-import { useState, type FormEvent, type ReactNode } from 'react';
-import { formValues } from '@/lib/formValues';
-import { notify } from '@/lib/notify';
+import type { ReactNode } from 'react';
+import { useSaveForm, type SaveFormOptions } from '@/hooks/useSaveForm';
 import { Button } from './Button';
 import { Modal } from './Modal';
 
-interface FormModalProps {
+interface FormModalProps extends Omit<SaveFormOptions, 'onSaved'> {
   title: string;
   saveLabel?: string;
-  savedMessage?: string;
-  /** Sends the form. It stays open, with everything in it, when this fails. */
-  save: (values: Record<string, string>) => Promise<unknown>;
   onClose: () => void;
   children: ReactNode;
 }
 
-export function FormModal({ title, saveLabel = 'Save', savedMessage = 'Saved', save, onClose, children }: FormModalProps) {
-  const [isSaving, setIsSaving] = useState(false);
-
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    setIsSaving(true);
-    const isSaved = await notify(save(formValues(event.currentTarget)), savedMessage);
-    setIsSaving(false);
-    if (isSaved) onClose();
-  };
-
+export function FormModal({ title, saveLabel = 'Save', onClose, children, ...options }: FormModalProps) {
+  const { submit, isSaving } = useSaveForm({ ...options, onSaved: onClose });
   return (
     <Modal title={title} onClose={onClose}>
       <form onSubmit={submit} className="space-y-4">

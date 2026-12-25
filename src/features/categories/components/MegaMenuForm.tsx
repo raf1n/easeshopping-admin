@@ -33,7 +33,7 @@ export function MegaMenuForm({ column, onClose }: { column?: MegaCategory; onClo
     <FormModal title={column ? 'Edit menu column' : 'Add menu column'} save={save} onClose={onClose}>
       <CategorySelect defaultValue={column?.catSlug} onChange={(event) => setCatSlug(event.target.value)} />
       <fieldset key={catSlug} className="space-y-2">
-        <legend className="mb-1.5 font-semibold">Subcategories in this column</legend>
+        <legend className="mb-1.5 font-medium">Subcategories in this column</legend>
         {subCategories.map(({ slug, subcatName }) => (
           <CheckField key={slug} label={subcatName} name={CHOSEN + slug} defaultChecked={isChosen(slug)} />
         ))}

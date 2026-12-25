@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { DataTable, type Column } from '@/components/ui/DataTable';
-import { Thumbnail } from '@/components/ui/Thumbnail';
+import { PictureName } from '@/components/ui/PictureName';
 import { formatDate, formatMoney } from '@/lib/format';
 import type { OrderDetails, OrderedProduct } from '@/types/api';
 import { ORDER_STATUSES, PAYMENT_METHODS, PAYMENT_STATUSES } from '../orderLabels';
@@ -8,11 +8,13 @@ import { ORDER_STATUSES, PAYMENT_METHODS, PAYMENT_STATUSES } from '../orderLabel
 const priceOf = ({ offerPrice, price }: OrderedProduct) => offerPrice || price;
 
 const columns: Column<OrderedProduct>[] = [
-  { title: 'Picture', cell: ({ imageURL }) => <Thumbnail src={imageURL?.[0]} /> },
-  { title: 'Product', cell: ({ productName }) => productName },
-  { title: 'Price', cell: (product) => formatMoney(priceOf(product)) },
-  { title: 'Quantity', cell: ({ quantity }) => quantity },
-  { title: 'Total', cell: (product) => formatMoney(priceOf(product) * product.quantity) },
+  {
+    title: 'Product',
+    cell: ({ productName, imageURL }) => <PictureName src={imageURL?.[0]}>{productName}</PictureName>,
+  },
+  { title: 'Price', isNumber: true, cell: (product) => formatMoney(priceOf(product)) },
+  { title: 'Quantity', isNumber: true, cell: ({ quantity }) => quantity },
+  { title: 'Total', isNumber: true, cell: (product) => formatMoney(priceOf(product) * product.quantity) },
 ];
 
 type InvoiceOrder = Pick<
@@ -31,9 +33,9 @@ export function Invoice({ order, customer, sums }: InvoiceProps) {
   const { address = {} } = order;
   const place = [address?.address, address?.city, address?.state, address?.country].filter(Boolean).join(', ');
   return (
-    <article className="card space-y-6 p-6">
-      <div className="flex flex-wrap justify-between gap-2 border-b border-line pb-4">
-        <h2 className="text-lg font-bold">Invoice</h2>
+    <article className="space-y-6 rounded-xl p-5 shadow-card sm:p-6 print:p-0 print:shadow-none">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
+        <h2 className="display text-2xl">Invoice</h2>
         <p className="break-all">{order.slug}</p>
       </div>
       <div className="grid gap-6 sm:grid-cols-2">
@@ -51,14 +53,14 @@ export function Invoice({ order, customer, sums }: InvoiceProps) {
         </Block>
       </div>
       <DataTable label="Products" columns={columns} rows={order.productList} />
-      <dl className="ml-auto max-w-xs space-y-2">
+      <dl className="ml-auto max-w-xs space-y-2 tabular-nums">
         {sums.map(({ label, amount }) => (
           <div key={label} className="flex justify-between">
-            <dt>{label}</dt>
+            <dt className="text-muted">{label}</dt>
             <dd>{formatMoney(amount)}</dd>
           </div>
         ))}
-        <div className="flex justify-between border-t border-line pt-2 text-base font-bold">
+        <div className="flex justify-between border-t border-line pt-2 text-lg font-semibold">
           <dt>Total</dt>
           <dd>{formatMoney(order.total)}</dd>
         </div>
@@ -70,7 +72,7 @@ export function Invoice({ order, customer, sums }: InvoiceProps) {
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-1">
-      <h3 className="font-bold">{title}</h3>
+      <h3 className="text-muted">{title}</h3>
       {children}
     </section>
   );

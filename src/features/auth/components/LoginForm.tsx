@@ -39,7 +39,7 @@ export function LoginForm() {
       <Button type="submit" disabled={isLoading} className="w-full">
         Log in
       </Button>
-      <Link href="/forgot-password" className="block text-center text-brand hover:underline">
+      <Link href="/forgot-password" className="link inline-block">
         Forgot your password?
       </Link>
     </form>

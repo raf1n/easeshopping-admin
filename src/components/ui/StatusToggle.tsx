@@ -29,12 +29,12 @@ export function StatusToggle({ name, status, onChange }: StatusToggleProps) {
       aria-label={`${name} is active`}
       disabled={isSaving}
       onClick={toggle}
-      className={`inline-flex h-7 w-24 items-center rounded-full px-1 text-xs font-bold text-white transition-colors disabled:opacity-60 ${
-        isActive ? 'flex-row-reverse bg-good' : 'bg-muted'
-      }`}
+      className="group inline-flex min-h-6 items-center gap-2 disabled:opacity-60"
     >
-      <span className="size-5 rounded-full bg-white" />
-      <span className="flex-1 text-center">{isActive ? 'Active' : 'Inactive'}</span>
+      <span className="flex h-5 w-9 items-center rounded-full bg-muted/50 p-0.5 transition-colors group-aria-checked:bg-good">
+        <span className="size-4 rounded-full bg-white transition-transform group-aria-checked:translate-x-4" />
+      </span>
+      {isActive ? 'Active' : 'Inactive'}
     </button>
   );
 }

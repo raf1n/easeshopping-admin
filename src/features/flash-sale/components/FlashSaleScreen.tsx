@@ -3,7 +3,7 @@
 import type { Column } from '@/components/ui/DataTable';
 import { ListPage } from '@/components/ui/ListPage';
 import { StatusToggle } from '@/components/ui/StatusToggle';
-import { Thumbnail } from '@/components/ui/Thumbnail';
+import { PictureName } from '@/components/ui/PictureName';
 import { useListState } from '@/hooks/useListState';
 import { formatMoney } from '@/lib/format';
 import type { FlashSale } from '@/types/api';
@@ -23,10 +23,14 @@ export function FlashSaleScreen() {
   const [remove] = useRemoveFromFlashSaleMutation();
 
   const columns: Column<FlashSale>[] = [
-    { title: 'Picture', cell: ({ productsData }) => <Thumbnail src={productsData?.imageURL?.[0]} /> },
-    { title: 'Product', sortKey: 'productName', cell: nameOf },
+    {
+      title: 'Product',
+      sortKey: 'productName',
+      cell: (row) => <PictureName src={row.productsData?.imageURL?.[0]}>{nameOf(row)}</PictureName>,
+    },
     {
       title: 'Price',
+      isNumber: true,
       cell: ({ productsData }) => productsData && formatMoney(productsData.offerPrice || productsData.price),
     },
     {

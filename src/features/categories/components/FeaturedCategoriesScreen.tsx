@@ -4,7 +4,7 @@ import type { Column } from '@/components/ui/DataTable';
 import { FormModal } from '@/components/ui/FormModal';
 import { ImageField } from '@/components/ui/ImageField';
 import { ListPage } from '@/components/ui/ListPage';
-import { Thumbnail } from '@/components/ui/Thumbnail';
+import { PictureName } from '@/components/ui/PictureName';
 import { useListState } from '@/hooks/useListState';
 import type { FeaturedCategory } from '@/types/api';
 import { useGetChoicesQuery } from '../choicesApi';
@@ -17,8 +17,12 @@ import {
 import { CategorySelect } from './CategorySelect';
 
 const columns: Column<FeaturedCategory>[] = [
-  { title: 'Picture', cell: ({ image, categoriesData }) => <Thumbnail src={image || categoriesData?.catImage} /> },
-  { title: 'Category', cell: ({ catName }) => catName },
+  {
+    title: 'Category',
+    cell: ({ catName, image, categoriesData }) => (
+      <PictureName src={image || categoriesData?.catImage}>{catName}</PictureName>
+    ),
+  },
 ];
 
 /** The categories that the home page features. */
