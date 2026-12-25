@@ -5,8 +5,7 @@ import { LuPlus, LuX } from 'react-icons/lu';
 import { Button } from '@/components/ui/Button';
 import { TextField } from '@/components/ui/Field';
 import { Picture } from '@/components/ui/Picture';
-import { UploadButton } from '@/components/ui/UploadButton';
-import { canUploadImages } from '@/lib/uploadImage';
+import { UploadButton } from '@/features/uploads/components/UploadButton';
 
 /** The pictures of a product. The first one is shown in lists. */
 export function ImagesField({ urls, onChange }: { urls: string[]; onChange: (urls: string[]) => void }) {
@@ -53,7 +52,7 @@ export function ImagesField({ urls, onChange }: { urls: string[]; onChange: (url
         <Button variant="outline" onClick={() => add(address)}>
           <LuPlus aria-hidden /> Add
         </Button>
-        {canUploadImages && <UploadButton label="Upload a picture" onUploaded={add} />}
+        <UploadButton label="Upload a picture" onUploaded={add} />
       </div>
     </fieldset>
   );

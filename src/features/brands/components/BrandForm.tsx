@@ -1,6 +1,6 @@
 import { StatusField, TextField } from '@/components/ui/Field';
 import { FormModal } from '@/components/ui/FormModal';
-import { ImageField } from '@/components/ui/ImageField';
+import { ImageField } from '@/features/uploads/components/ImageField';
 import type { Brand, Status } from '@/types/api';
 import { useCreateBrandMutation, useUpdateBrandMutation } from '../brandsApi';
 
